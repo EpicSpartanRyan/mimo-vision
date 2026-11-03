@@ -6,9 +6,11 @@ readme = "README.md"
 authors = [
     { name = "BryanValc", email = "epicspartanryan@gmail.com" }
 ]
-requires-python = ">=3.14"
+requires-python = ">=3.12,<3.13"
 dependencies = [
+    "numpy>=2.5.4",
     "ollama>=0.6.3",
+    "torch>=2.5.0",
 ]
 
 [project.scripts]
@@ -17,3 +19,11 @@ mimo = "mimo:main"
 [build-system]
 requires = ["uv_build>=0.12.21,<0.13.0"]
 build-backend = "uv_build"
+
+[[tool.uv.index]]
+name = "pytorch-cu121"
+url = "https://download.pytorch.org/whl/cu121"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu121" }
