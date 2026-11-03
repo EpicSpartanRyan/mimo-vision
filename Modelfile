@@ -1,8 +1,11 @@
 FROM ./MiMo-V2.6-Distill-Qwen-9B-Q4_K_M.gguf
+FROM ./mmproj-MiMo-V2.6-Distill-Qwen-9B-bf16.gguf
+
 TEMPLATE """{{ if .System }}<|im_start|>system
 {{ .System }}<|im_end|>
 {{ end }}{{ if .Prompt }}<|im_start|>user
 {{ .Prompt }}<|im_end|>
 {{ end }}<|im_start|>assistant
 {{ .Response }}<|im_end|>"""
+
 PARAMETER stop "<|im_end|>"
